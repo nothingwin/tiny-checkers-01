@@ -6,8 +6,6 @@
 
 A complete checkers engine that fits in about four kilobytes of Python. The evaluation is a small neural net — an NNUE distilled from a much larger teacher and then quantized to 4-bit weights, which are packed into the source itself as a base85 string. Around it sits a conventional bitboard engine: masked-shift move generation, principal-variation search over alpha-beta, and a hard node budget instead of a clock, so the engine is fully deterministic. On the kit's local grading harness it scores Elo 1208.
 
-`main.py` is the deliverable: the readable source, `engine.py`, run through the make.fun kit's own `compress`. It is standard-library only, unpacks itself at startup, and plays exactly the moves the source plays.
-
 ## How it works
 
 - **Bitboards.** A position is three 32-bit integers (black men, white men, kings) plus the side to move. Moves come from masked shifts on the packed board; captures are mandatory and are resolved recursively, so a multi-jump chain is generated as a single move, as the pool rules require.
